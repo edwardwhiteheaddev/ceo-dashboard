@@ -1,8 +1,14 @@
+import api from "@/lib/api";
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import api from "@/lib/api";
 
-export default NextAuth({
+interface UserWithToken {
+  id: string;
+  email: string;
+  token: string;
+}
+
+const handler = NextAuth({
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -17,7 +23,7 @@ export default NextAuth({
             return { ...data.user, token: data.token };
           }
           return null;
-        } catch (error) {
+        } catch {
           return null;
         }
       },
@@ -29,13 +35,19 @@ export default NextAuth({
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
-        token.accessToken = (user as any).token;
+        token.accessToken = (user as UserWithToken).token;
+        token.email = (user as UserWithToken).email;
+        token.id = (user as UserWithToken).id;
+        token.user = (user as UserWithToken);
       }
       return token;
     },
     async session({ session, token }) {
-      session.accessToken = token.accessToken;
+      session.user = token.user as UserWithToken;
       return session;
     },
   },
 });
+
+export { handler as GET, handler as POST };
+

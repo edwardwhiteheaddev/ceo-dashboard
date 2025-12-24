@@ -1,13 +1,13 @@
-import { FastifyInstance } from "fastify";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
+import { FastifyInstance } from "fastify";
 import jwt from "jsonwebtoken";
 
 const prisma = new PrismaClient();
 
 export async function authRoutes(fastify: FastifyInstance) {
   fastify.post("/register", async (request, reply) => {
-    const { email, password, tenantName } from request.body as any;
+    const { email, password, tenantName } = request.body as any;
     const hashedPassword = await bcrypt.hash(password, 10);
     const tenant = await prisma.tenant.create({
       data: {

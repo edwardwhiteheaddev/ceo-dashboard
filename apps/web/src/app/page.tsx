@@ -1,6 +1,7 @@
 "use client";
-import { Container, Title, Button, Text, Center } from "@mantine/core";
+
 import Link from "next/link";
+import { Button, Center, Container, Text, Title } from "@mantine/core";
 
 export default function HomePage() {
   return (
